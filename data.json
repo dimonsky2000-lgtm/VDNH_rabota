@@ -1,0 +1,27 @@
+{
+  "employees": [
+    {
+      "id": 1774553939011,
+      "name": "John Doe",
+      "email": "john@design.com",
+      "role": "Art Director",
+      "avatar": "",
+      "createdAt": "2026-03-26T19:38:59.011Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1774553941805,
+      "title": "Design Logo",
+      "description": "Create new company logo",
+      "assignedTo": "John Doe",
+      "createdBy": "Manager",
+      "status": "pending",
+      "priority": "high",
+      "startDate": "2026-03-27",
+      "endDate": "2026-04-03",
+      "progress": 50,
+      "createdAt": "2026-03-26T19:39:01.805Z"
+    }
+  ]
+}

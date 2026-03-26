@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Department Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .employee-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .employee-info h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .employee-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .task-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .task-title {
+            font-size: 1.2em;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .task-meta span {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .progress-container {
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            text-align: right;
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .priority-high {
+            border-left-color: #dc3545;
+        }
+
+        .priority-medium {
+            border-left-color: #ffc107;
+        }
+
+        .priority-low {
+            border-left-color: #28a745;
+        }
+
+        .status-pending {
+            background: #ffc107;
+        }
+
+        .status-in-progress {
+            background: #17a2b8;
+        }
+
+        .status-completed {
+            background: #28a745;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Design Department Manager</h1>
+            <p>Task & Team Management System</p>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalEmployees">0</div>
+                    <div>Team Members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalTasks">0</div>
+                    <div>Total Tasks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completedTasks">0</div>
+                    <div>Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingTasks">0</div>
+                    <div>In Progress</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="panel">
+                <h2>👥 Team Members</h2>
+                <button class="btn" onclick="showAddEmployeeModal()">+ Add Member</button>
+                <div id="employeesList" style="margin-top: 20px;"></div>
+            </div>
+
+            <div class="panel">
+                <h2>📋 Tasks Board</h2>
+                <button class="btn" onclick="showAddTaskModal()">+ Create Task</button>
+                <button class="btn btn-secondary" onclick="loadData()">🔄 Refresh</button>
+                <div id="tasksList" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Employee Modal -->
+    <div class="modal" id="employeeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Team Member</h2>
+                <button class="close-btn" onclick="closeModal('employeeModal')">&times;</button>
+            </div>
+            <form id="employeeForm" onsubmit="addEmployee(event)">
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="empName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="empEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Role *</label>
+                    <input type="text" id="empRole" placeholder="e.g., UI Designer, Art Director" required>
+                </div>
+                <div class="form-group">
+                    <label>Avatar URL (optional)</label>
+                    <input type="url" id="empAvatar" placeholder="https://...">
+                </div>
+                <button type="submit" class="btn btn-success">Add Member</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Task</h2>
+                <button class="close-btn" onclick="closeModal('taskModal')">&times;</button>
+            </div>
+            <form id="taskForm" onsubmit="addTask(event)">
+                <div class="form-group">
+                    <label>Task Title *</label>
+                    <input type="text" id="taskTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea id="taskDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Assign To *</label>
+                    <select id="taskAssignedTo" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Created By *</label>
+                    <input type="text" id="taskCreatedBy" placeholder="Your name or manager name" required>
+                </div>
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select id="taskPriority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="date" id="taskStartDate">
+                </div>
+                <div class="form-group">
+                    <label>End Date</label>
+                    <input type="date" id="taskEndDate">
+                </div>
+                <button type="submit" class="btn btn-success">Create Task</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Update Progress Modal -->
+    <div class="modal" id="progressModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Task Progress</h2>
+                <button class="close-btn" onclick="closeModal('progressModal')">&times;</button>
+            </div>
+            <form id="progressForm" onsubmit="updateProgress(event)">
+                <input type="hidden" id="progressTaskId">
+                <div class="form-group">
+                    <label>Progress (%)</label>
+                    <input type="number" id="taskProgress" min="0" max="100" value="0" required>
+                </div>
+                <button type="submit" class="btn btn-success">Update Progress</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', loadData);
+
+        async function loadData() {
+            try {
+                const [employeesRes, tasksRes] = await Promise.all([
+                    fetch(`${API_URL}/employees`),
+                    fetch(`${API_URL}/tasks`)
+                ]);
+                
+                const employees = await employeesRes.json();
+                const tasks = await tasksRes.json();
+                
+                renderEmployees(employees);
+                renderTasks(tasks);
+                updateStats(employees, tasks);
+                populateEmployeeSelect(employees);
+            } catch (error) {
+                console.error('Error loading data:', error);
+                alert('Failed to load data. Make sure the server is running.');
+            }
+        }
+
+        function renderEmployees(employees) {
+            const container = document.getElementById('employeesList');
+            if (employees.length === 0) {
+                container.innerHTML = '<p style="color: #666; text-align: center; padding: 20px;">No team members yet. Add your first member!</p>';
+                return;
+            }
+            
+            container.innerHTML = employees.map(emp => `
+                <div class="employee-card">
+                    <div class="employee-info">
+                        <h3>${emp.name}</h3>
+                        <p>${emp.role} | ${emp.email}</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-danger" onclick="deleteEmployee(${emp.id})">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTasks(tasks) {
+            const container = document.getElementById('tasksList');
+            if (tasks.length === 0) {
+                container.innerHTML = '<p style="color: #666; text-align: center; padding: 20px;">No tasks yet. Create your first task!</p>';
+                return;
+            }
+            
+            container.innerHTML = tasks.map(task => `
+                <div class="task-card priority-${task.priority}">
+                    <div class="task-header">
+                        <div class="task-title">${task.title}</div>
+                        <span class="status-${task.status}">${task.status}</span>
+                    </div>
+                    <p style="color: #666; margin-bottom: 15px;">${task.description}</p>
+                    <div class="task-meta">
+                        <span>👤 ${task.assignedTo}</span>
+                        <span>📝 ${task.createdBy}</span>
+                        <span>🎯 ${task.priority}</span>
+                        ${task.startDate ? `<span>📅 ${task.startDate}</span>` : ''}
+                        ${task.endDate ? `<span>📅 ${task.endDate}</span>` : ''}
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${task.progress}%"></div>
+                        </div>
+                        <div class="progress-text">${task.progress}% complete</div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" onclick="showProgressModal(${task.id}, ${task.progress})">Update Progress</button>
+                        <button class="btn btn-danger" onclick="deleteTask(${task.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats(employees, tasks) {
+            document.getElementById('totalEmployees').textContent = employees.length;
+            document.getElementById('totalTasks').textContent = tasks.length;
+            document.getElementById('completedTasks').textContent = tasks.filter(t => t.status === 'completed').length;
+            document.getElementById('pendingTasks').textContent = tasks.filter(t => t.status !== 'completed').length;
+        }
+
+        function populateEmployeeSelect(employees) {
+            const select = document.getElementById('taskAssignedTo');
+            select.innerHTML = employees.map(emp => 
+                `<option value="${emp.name}">${emp.name} - ${emp.role}</option>`
+            ).join('');
+        }
+
+        function showAddEmployeeModal() {
+            document.getElementById('employeeModal').classList.add('active');
+        }
+
+        function showAddTaskModal() {
+            document.getElementById('taskModal').classList.add('active');
+        }
+
+        function showProgressModal(taskId, currentProgress) {
+            document.getElementById('progressTaskId').value = taskId;
+            document.getElementById('taskProgress').value = currentProgress;
+            document.getElementById('progressModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        async function addEmployee(event) {
+            event.preventDefault();
+            
+            const employee = {
+                name: document.getElementById('empName').value,
+                email: document.getElementById('empEmail').value,
+                role: document.getElementById('empRole').value,
+                avatar: document.getElementById('empAvatar').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/employees`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(employee)
+                });
+                
+                if (response.ok) {
+                    closeModal('employeeModal');
+                    document.getElementById('employeeForm').reset();
+                    loadData();
+                } else {
+                    alert('Failed to add employee');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to add employee. Make sure the server is running.');
+            }
+        }
+
+        async function addTask(event) {
+            event.preventDefault();
+            
+            const task = {
+                title: document.getElementById('taskTitle').value,
+                description: document.getElementById('taskDescription').value,
+                assignedTo: document.getElementById('taskAssignedTo').value,
+                createdBy: document.getElementById('taskCreatedBy').value,
+                priority: document.getElementById('taskPriority').value,
+                startDate: document.getElementById('taskStartDate').value,
+                endDate: document.getElementById('taskEndDate').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/tasks`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(task)
+                });
+                
+                if (response.ok) {
+                    closeModal('taskModal');
+                    document.getElementById('taskForm').reset();
+                    loadData();
+                } else {
+                    alert('Failed to create task');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to create task. Make sure the server is running.');
+            }
+        }
+
+        async function updateProgress(event) {
+            event.preventDefault();
+            
+            const taskId = document.getElementById('progressTaskId').value;
+            const progress = parseInt(document.getElementById('taskProgress').value);
+
+            try {
+                const response = await fetch(`${API_URL}/tasks/${taskId}/progress`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ progress })
+                });
+                
+                if (response.ok) {
+                    closeModal('progressModal');
+                    loadData();
+                } else {
+                    alert('Failed to update progress');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to update progress. Make sure the server is running.');
+            }
+        }
+
+        async function deleteEmployee(id) {
+            if (!confirm('Are you sure you want to remove this team member?')) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/employees/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    loadData();
+                } else {
+                    alert('Failed to delete employee');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to delete employee. Make sure the server is running.');
+            }
+        }
+
+        async function deleteTask(id) {
+            if (!confirm('Are you sure you want to delete this task?')) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/tasks/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    loadData();
+                } else {
+                    alert('Failed to delete task');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to delete task. Make sure the server is running.');
+            }
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
