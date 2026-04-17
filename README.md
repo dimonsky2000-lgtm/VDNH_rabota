@@ -1,86 +1,77 @@
-# Design Department Manager
+# 🎨 Design Survivor: Офисный Кошмар с Игнатием
 
-A web-based task and team management system for design departments (up to 15 people), similar to Ujail.
+Игра для дизайнеров, где нужно выживать в офисе, выполняя абсурдные задачи от начальника-самодура Игнатия или мастерски отмазываться от них!
 
-## Features
+## 🚀 Быстрый старт
 
-- **Employee Profiles**: Team members can create and manage their own profiles
-- **Task Management**: Create, assign, and track tasks with deadlines
-- **Progress Tracking**: Update task progress with visual progress bars
-- **Manager Controls**: Department managers can assign tasks to team members
-- **Real-time Dashboard**: Everyone can see all tasks and team members
-- **Data Persistence**: All data is saved locally in JSON format
-
-## Quick Start
-
-### 1. Install Dependencies
+### Установка зависимостей
 ```bash
 npm install
 ```
 
-### 2. Start the Server
+### Запуск сервера
 ```bash
 npm start
 ```
 
-### 3. Open in Browser
-Navigate to: http://localhost:3000
-
-## Usage
-
-### Adding Team Members
-1. Click "+ Add Member" button
-2. Fill in name, email, role, and optional avatar URL
-3. Click "Add Member"
-
-### Creating Tasks
-1. Click "+ Create Task" button
-2. Enter task details (title, description)
-3. Assign to a team member
-4. Set priority, start date, and end date
-5. Click "Create Task"
-
-### Updating Progress
-1. Click "Update Progress" on any task card
-2. Enter completion percentage (0-100%)
-3. Task automatically marks as "completed" at 100%
-
-## API Endpoints
-
-### Employees
-- `GET /api/employees` - Get all employees
-- `POST /api/employees` - Create new employee
-- `PUT /api/employees/:id` - Update employee
-- `DELETE /api/employees/:id` - Delete employee
-
-### Tasks
-- `GET /api/tasks` - Get all tasks
-- `POST /api/tasks` - Create new task
-- `PUT /api/tasks/:id` - Update task
-- `DELETE /api/tasks/:id` - Delete task
-- `PATCH /api/tasks/:id/progress` - Update task progress
-
-## File Structure
-
-```
-/workspace
-├── server.js          # Express backend server
-├── package.json       # Node.js dependencies
-├── data.json          # Local data storage (auto-created)
-└── public/
-    └── index.html     # Frontend interface
+Или в режиме разработки с авто-перезагрузкой:
+```bash
+npm run dev
 ```
 
-## Technology Stack
+Сервер запустится на **http://localhost:3000**
 
-- **Backend**: Node.js with Express
+## 🎮 Как играть
+
+1. **Откройте браузер** и перейдите на `http://localhost:3000`
+2. **Введите своё имя** для регистрации в игре
+3. **Получайте задачи** от Игнатия (они появляются автоматически каждые 15 секунд)
+4. **Выполняйте мини-игры** или используйте отмазки
+5. **Зарабатывайте деньги** и повышайте уровень: Junior → Middle → Senior → Lead
+6. **Следите за стрессом** - при 100% наступит выгорание!
+
+## 🎯 Типы задач и мини-игр
+
+| Тип задачи | Мини-игра | Описание |
+|------------|-----------|----------|
+| 🖱️ Срочные правки | Кликер | Быстро кликай чтобы исправить всё |
+| ⏰ Горящий дедлайн | Таймер | Успей нажать кнопку вовремя |
+| 📝 Угадай ТЗ | Викторина | Угадай что хотел заказчик |
+| 🔄 Переделать всё | QTE | Повторяй последовательность кнопок |
+| 💾 Исчез файл | Поиск | Найди файл среди папок |
+| 📧 Письмо счастья | Выбор | Выбери дипломатичный ответ |
+
+## 🎭 Отмазки
+
+Если задача слишком сложная, можно попробовать отмазаться:
+- 🤒 "Болею, температура 37.2"
+- 💻 "Технические проблемы, сервер упал"
+- 📞 "Заказчик передумал"
+- 💾 "Файл повредился при сохранении"
+- 📝 "Не было ТЗ, делал наугад"
+- 🔄 "Перевёл на другого дизайнера"
+
+Шанс успеха зависит от вашей репутации!
+
+## 📊 Игровые ресурсы
+
+- 😤 **Стресс** (0-100%) - растёт от задач, при 100% - выгорание
+- ⚡ **Энергия** - тратится на выполнение задач
+- ☕ **Кофе** - восстанавливает энергию и снижает стресс
+- 🏆 **Репутация** - влияет на шанс успешных отмазок
+- 💰 **Зарплата** - зарабатывается выполнением задач
+- 🎯 **Уровень** - Junior → Middle → Senior → Lead
+
+## 🛠 Технологии
+
+- **Backend**: Node.js + Express + WebSocket
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript
-- **Storage**: JSON file-based persistence
-- **Styling**: Custom CSS with gradient themes
+- **Реальное время**: WebSocket для мгновенных обновлений
 
-## Notes
+## 👔 Игнатий уже ждёт!
 
-- Data is stored locally in `data.json`
-- Perfect for small teams (up to 15 members)
-- No database setup required
-- All team members share the same view
+> "Задача должна была быть сделана ещё вчера!"
+
+---
+
+**Приятной игры и меньше стресса! 🎨✨**
