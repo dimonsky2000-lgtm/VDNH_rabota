@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Survivor: Офисный Кошмар с Игнатием</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    #app {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      height: 100vh;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Экран регистрации */
+    #registration-screen {
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .container {
+      background: white;
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #667eea;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: #764ba2;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .registration-form {
+      margin: 2rem 0;
+    }
+
+    .registration-form label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #555;
+    }
+
+    .registration-form input {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .registration-form input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .boss-warning {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-top: 2rem;
+    }
+
+    .boss-avatar {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .boss-quote {
+      font-style: italic;
+      color: #856404;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn.secondary {
+      background: #f8f9fa;
+      color: #333;
+      border: 2px solid #ddd;
+    }
+
+    .btn.secondary:hover {
+      background: #e9ecef;
+    }
+
+    .btn-small {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+      border: none;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Основной экран игры */
+    .game-header {
+      background: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .boss-panel {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .boss-avatar-large {
+      font-size: 3rem;
+      background: #fff3cd;
+      padding: 0.5rem;
+      border-radius: 10px;
+    }
+
+    .boss-status span {
+      font-weight: 600;
+      color: #667eea;
+    }
+
+    .game-info {
+      display: flex;
+      gap: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .game-main {
+      display: grid;
+      grid-template-columns: 300px 1fr 250px;
+      gap: 1rem;
+      padding: 1rem;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .player-panel, .leaderboard-panel {
+      background: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      overflow-y: auto;
+    }
+
+    .player-card h3 {
+      color: #667eea;
+      margin-bottom: 0.5rem;
+    }
+
+    .level-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .stats {
+      margin-top: 1rem;
+    }
+
+    .stat {
+      margin-bottom: 1rem;
+    }
+
+    .stat label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .progress-bar {
+      background: #e9ecef;
+      border-radius: 10px;
+      height: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      transition: width 0.3s;
+      border-radius: 10px;
+    }
+
+    .progress-fill.stress {
+      background: linear-gradient(90deg, #f093fb, #f5576c);
+    }
+
+    .progress-fill.energy {
+      background: linear-gradient(90deg, #4facfe, #00f2fe);
+    }
+
+    .progress-fill.reputation {
+      background: linear-gradient(90deg, #43e97b, #38f9d7);
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .stat-small {
+      flex: 1;
+      text-align: center;
+    }
+
+    .stat-small label {
+      display: block;
+      font-size: 0.8rem;
+      color: #666;
+      margin-bottom: 0.3rem;
+    }
+
+    .tasks-section {
+      background: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      overflow-y: auto;
+    }
+
+    .tasks-section h2 {
+      margin-bottom: 1rem;
+      color: #667eea;
+    }
+
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .task-card {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 1rem;
+      border-left: 4px solid #667eea;
+      transition: transform 0.3s;
+    }
+
+    .task-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .task-card.urgent {
+      border-left-color: #f5576c;
+      background: #fff5f5;
+    }
+
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .task-title {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .task-type {
+      background: #667eea;
+      color: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 15px;
+      font-size: 0.8rem;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 1rem;
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .task-btn {
+      flex: 1;
+      padding: 0.5rem;
+      border: none;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .task-btn.accept {
+      background: #43e97b;
+      color: white;
+    }
+
+    .task-btn.accept:hover {
+      background: #38f9d7;
+    }
+
+    .task-btn.dodge {
+      background: #f5576c;
+      color: white;
+    }
+
+    .task-btn.dodge:hover {
+      background: #f093fb;
+    }
+
+    /* Мини-игра */
+    .minigame-section {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .minigame-section.hidden {
+      display: none;
+    }
+
+    .minigame-container {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      max-width: 600px;
+      width: 90%;
+      position: relative;
+      text-align: center;
+    }
+
+    .btn-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .btn-close:hover {
+      color: #333;
+    }
+
+    /* Таблица лидеров */
+    .leaderboard-panel h3 {
+      color: #667eea;
+      margin-bottom: 1rem;
+    }
+
+    .leaderboard-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.8rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .leaderboard-item:last-child {
+      border-bottom: none;
+    }
+
+    .leaderboard-item .name {
+      font-weight: 600;
+    }
+
+    .leaderboard-item .level {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .leaderboard-item .score {
+      font-weight: 600;
+      color: #667eea;
+    }
+
+    /* Модальное окно */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1001;
+    }
+
+    .modal.hidden {
+      display: none;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 1.5rem;
+      color: #667eea;
+    }
+
+    .excuses-list {
+      display: grid;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .excuse-btn {
+      padding: 1rem;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: left;
+    }
+
+    .excuse-btn:hover {
+      border-color: #667eea;
+      background: #f8f9fa;
+    }
+
+    /* Уведомления */
+    .notifications {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .notification {
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      color: white;
+      font-weight: 600;
+      animation: slideIn 0.3s ease-out;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .notification.success {
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+    }
+
+    .notification.error {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+    }
+
+    .notification.warning {
+      background: linear-gradient(135deg, #ffc107, #ff9800);
+      color: #333;
+    }
+
+    .notification.info {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* Адаптивность */
+    @media (max-width: 1024px) {
+      .game-main {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+      }
+
+      .player-panel, .leaderboard-panel {
+        max-height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Экран регистрации -->
+    <div id="registration-screen" class="screen active">
+      <div class="container">
+        <h1>🎨 Design Survivor</h1>
+        <h2>Офисный кошмар с Игнатием</h2>
+        <p class="subtitle">Выживи в офисе, выполняй абсурдные задачи или мастерски отмазывайся!</p>
+        
+        <div class="registration-form">
+          <label for="player-name">Твоё имя:</label>
+          <input type="text" id="player-name" placeholder="Введите ваше имя" maxlength="20">
+          <button id="register-btn" class="btn primary">Начать выживание</button>
+        </div>
+        
+        <div class="boss-warning">
+          <div class="boss-avatar">👔</div>
+          <p><strong>Игнатий уже ждёт тебя!</strong></p>
+          <p class="boss-quote">"Задача должна была быть сделана ещё вчера!"</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Основной игровой экран -->
+    <div id="game-screen" class="screen">
+      <header class="game-header">
+        <div class="boss-panel">
+          <div class="boss-avatar-large">👔</div>
+          <div class="boss-info">
+            <h3>Игнатий</h3>
+            <p class="boss-status">Настроение: <span id="boss-mood">neutral</span></p>
+          </div>
+        </div>
+        
+        <div class="game-info">
+          <span>День: <strong id="day-counter">1</strong></span>
+        </div>
+      </header>
+
+      <main class="game-main">
+        <!-- Панель игрока -->
+        <aside class="player-panel">
+          <div class="player-card">
+            <h3 id="player-display-name">Игрок</h3>
+            <div class="level-badge" id="player-level">Junior</div>
+            
+            <div class="stats">
+              <div class="stat">
+                <label>😤 Стресс</label>
+                <div class="progress-bar">
+                  <div id="stress-bar" class="progress-fill stress"></div>
+                </div>
+                <span id="stress-value">0%</span>
+              </div>
+              
+              <div class="stat">
+                <label>⚡ Энергия</label>
+                <div class="progress-bar">
+                  <div id="energy-bar" class="progress-fill energy"></div>
+                </div>
+                <span id="energy-value">100%</span>
+              </div>
+              
+              <div class="stat">
+                <label>🏆 Репутация</label>
+                <div class="progress-bar">
+                  <div id="reputation-bar" class="progress-fill reputation"></div>
+                </div>
+                <span id="reputation-value">50</span>
+              </div>
+              
+              <div class="stat-row">
+                <div class="stat-small">
+                  <label>☕ Кофе</label>
+                  <span id="coffee-count">3</span>
+                  <button id="use-coffee-btn" class="btn-small">Использовать</button>
+                </div>
+                
+                <div class="stat-small">
+                  <label>💰 Зарплата</label>
+                  <span id="salary-value">1000</span>
+                </div>
+              </div>
+              
+              <div class="stat-row">
+                <div class="stat-small">
+                  <label>✅ Выполнено</label>
+                  <span id="tasks-completed">0</span>
+                </div>
+                
+                <div class="stat-small">
+                  <label>🎯 Отмазался</label>
+                  <span id="tasks-dodged">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Список задач -->
+        <section class="tasks-section">
+          <h2>📋 Задачи от Игнатия</h2>
+          <div id="tasks-list" class="tasks-grid">
+            <!-- Задачи будут добавляться динамически -->
+          </div>
+        </section>
+
+        <!-- Таблица лидеров (для одиночной игры - статистика) -->
+        <aside class="leaderboard-panel">
+          <h3>📊 Статистика</h3>
+          <div id="stats-list">
+            <div class="leaderboard-item">
+              <div>
+                <div class="name">Всего задач</div>
+              </div>
+              <div class="score" id="total-tasks">0</div>
+            </div>
+            <div class="leaderboard-item">
+              <div>
+                <div class="name">Успешных</div>
+              </div>
+              <div class="score" id="successful-tasks">0</div>
+            </div>
+            <div class="leaderboard-item">
+              <div>
+                <div class="name">Проваленных</div>
+              </div>
+              <div class="score" id="failed-tasks">0</div>
+            </div>
+            <div class="leaderboard-item">
+              <div>
+                <div class="name">Отмазок</div>
+              </div>
+              <div class="score" id="dodged-tasks">0</div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Уведомления -->
+      <div id="notifications" class="notifications"></div>
+    </div>
+
+    <!-- Модальное окно отмазки -->
+    <div id="dodge-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>🎭 Выбрать отмазку</h3>
+        <div class="excuses-list">
+          <button class="excuse-btn" data-excuse="Болею, температура 37.2">🤒 Болею, температура 37.2</button>
+          <button class="excuse-btn" data-excuse="Технические проблемы, сервер упал">💻 Технические проблемы, сервер упал</button>
+          <button class="excuse-btn" data-excuse="Заказчик передумал">📞 Заказчик передумал</button>
+          <button class="excuse-btn" data-excuse="Файл повредился при сохранении">💾 Файл повредился при сохранении</button>
+          <button class="excuse-btn" data-excuse="Не было ТЗ, делал наугад">📝 Не было ТЗ, делал наугад</button>
+          <button class="excuse-btn" data-excuse="Перевёл на другого дизайнера">🔄 Перевёл на другого дизайнера</button>
+        </div>
+        <button id="cancel-dodge" class="btn secondary">Отмена</button>
+      </div>
+    </div>
+
+    <!-- Мини-игра секция -->
+    <section id="minigame-section" class="minigame-section hidden">
+      <div class="minigame-container">
+        <button id="close-minigame" class="btn-close">✕</button>
+        <h2 id="minigame-title">Мини-игра</h2>
+        <div id="minigame-content"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Design Survivor: Офисный Кошмар с Игнатием - Одиночная версия для браузера
+
+    class DesignSurvivorSinglePlayer {
+      constructor() {
+        this.player = null;
+        this.currentTask = null;
+        this.tasks = [];
+        this.day = 1;
+        this.stats = {
+          totalTasks: 0,
+          successfulTasks: 0,
+          failedTasks: 0,
+          dodgedTasks: 0
+        };
+        
+        this.taskTemplates = [
+          { title: 'Сделать логотип побольше', type: 'clicker', difficulty: 1, stress: 10, reward: 100 },
+          { title: 'Переделать макет за 5 минут', type: 'timer', difficulty: 2, stress: 15, reward: 150 },
+          { title: 'Угадать что хотел заказчик', type: 'quiz', difficulty: 2, stress: 12, reward: 120 },
+          { title: 'Повторить последовательность', type: 'qte', difficulty: 3, stress: 20, reward: 200 },
+          { title: 'Найти исчезнувший файл', type: 'search', difficulty: 2, stress: 15, reward: 150 },
+          { title: 'Ответить клиенту дипломатично', type: 'choice', difficulty: 1, stress: 8, reward: 80 },
+          { title: 'Срочно! Правки от директора', type: 'clicker', difficulty: 4, stress: 25, reward: 300 },
+          { title: 'Адаптировать под все браузеры', type: 'timer', difficulty: 3, stress: 18, reward: 180 },
+          { title: 'Сделать "просто и красиво"', type: 'quiz', difficulty: 3, stress: 20, reward: 200 },
+          { title: 'Пофиксить баг на проде', type: 'qte', difficulty: 4, stress: 30, reward: 350 }
+        ];
+
+        this.bossMoods = ['neutral', 'angry', 'happy', 'stressed'];
+        
+        this.init();
+      }
+
+      init() {
+        this.setupEventListeners();
+        this.loadGame();
+      }
+
+      setupEventListeners() {
+        document.getElementById('register-btn').addEventListener('click', () => this.registerPlayer());
+        document.getElementById('player-name').addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') this.registerPlayer();
+        });
+
+        document.getElementById('use-coffee-btn').addEventListener('click', () => this.useCoffee());
+        document.getElementById('close-minigame').addEventListener('click', () => this.closeMinigame());
+
+        document.querySelectorAll('.excuse-btn').forEach(btn => {
+          btn.addEventListener('click', () => this.submitExcuse(btn.dataset.excuse));
+        });
+
+        document.getElementById('cancel-dodge').addEventListener('click', () => {
+          document.getElementById('dodge-modal').classList.add('hidden');
+        });
+
+        // Автосохранение каждые 30 секунд
+        setInterval(() => this.saveGame(), 30000);
+      }
+
+      loadGame() {
+        const saved = localStorage.getItem('designSurvivorSave');
+        if (saved) {
+          try {
+            const data = JSON.parse(saved);
+            this.player = data.player;
+            this.day = data.day;
+            this.stats = data.stats;
+            this.switchScreen('game-screen');
+            this.updatePlayerStats();
+            this.updateStats();
+            this.generateDailyTasks();
+            this.showNotification('🎮 Игра загружена!', 'success');
+          } catch (e) {
+            console.error('Ошибка загрузки:', e);
+          }
+        }
+      }
+
+      saveGame() {
+        if (this.player) {
+          const data = {
+            player: this.player,
+            day: this.day,
+            stats: this.stats
+          };
+          localStorage.setItem('designSurvivorSave', JSON.stringify(data));
+        }
+      }
+
+      registerPlayer() {
+        const nameInput = document.getElementById('player-name');
+        const name = nameInput.value.trim();
+
+        if (!name) {
+          this.showNotification('⚠️ Введите имя!', 'warning');
+          return;
+        }
+
+        this.player = {
+          id: Date.now(),
+          name: name,
+          level: 'Junior',
+          stress: 0,
+          energy: 100,
+          reputation: 50,
+          coffee: 3,
+          salary: 1000,
+          tasksCompleted: 0,
+          tasksDodged: 0,
+          maxEnergy: 100,
+          maxStress: 100
+        };
+
+        this.switchScreen('game-screen');
+        this.updatePlayerStats();
+        this.generateDailyTasks();
+        this.showNotification(`🎨 Добро пожаловать, ${this.player.name}!`, 'success');
+        this.saveGame();
+      }
+
+      generateDailyTasks() {
+        this.tasks = [];
+        const taskCount = 3 + Math.floor(Math.random() * 3); // 3-5 задач в день
+
+        for (let i = 0; i < taskCount; i++) {
+          const template = this.taskTemplates[Math.floor(Math.random() * this.taskTemplates.length)];
+          const task = {
+            id: `task-${Date.now()}-${i}`,
+            ...template,
+            status: 'pending'
+          };
+          this.tasks.push(task);
+        }
+
+        this.renderTasks();
+        this.showBossMessage(`День ${this.day}: Вот твои задачи! Не подведи!`);
+      }
+
+      updatePlayerStats() {
+        if (!this.player) return;
+
+        document.getElementById('player-display-name').textContent = this.player.name;
+        document.getElementById('player-level').textContent = this.player.level;
+        document.getElementById('stress-bar').style.width = `${this.player.stress}%`;
+        document.getElementById('stress-value').textContent = `${this.player.stress}%`;
+        document.getElementById('energy-bar').style.width = `${this.player.energy}%`;
+        document.getElementById('energy-value').textContent = `${this.player.energy}%`;
+        document.getElementById('reputation-bar').style.width = `${this.player.reputation}%`;
+        document.getElementById('reputation-value').textContent = this.player.reputation;
+        document.getElementById('coffee-count').textContent = this.player.coffee;
+        document.getElementById('salary-value').textContent = this.player.salary;
+        document.getElementById('tasks-completed').textContent = this.player.tasksCompleted;
+        document.getElementById('tasks-dodged').textContent = this.player.tasksDodged;
+        document.getElementById('day-counter').textContent = this.day;
+
+        // Обновление уровня
+        if (this.player.salary >= 5000 && this.player.level === 'Junior') {
+          this.player.level = 'Middle';
+          this.showNotification('🎉 Повышение! Ты теперь Middle!', 'success');
+        } else if (this.player.salary >= 15000 && this.player.level === 'Middle') {
+          this.player.level = 'Senior';
+          this.showNotification('🎉 Повышение! Ты теперь Senior!', 'success');
+        } else if (this.player.salary >= 30000 && this.player.level === 'Senior') {
+          this.player.level = 'Lead';
+          this.showNotification('🎉 Повышение! Ты теперь Lead!', 'success');
+        }
+
+        // Проверка на выгорание
+        if (this.player.stress >= 100) {
+          this.showNotification('😵 Выгорание! Нужен перерыв!', 'error');
+          this.player.stress = 50;
+          this.player.energy = 30;
+        }
+
+        // Регенерация энергии
+        if (this.player.energy < 100) {
+          this.player.energy = Math.min(100, this.player.energy + 5);
+        }
+      }
+
+      updateStats() {
+        document.getElementById('total-tasks').textContent = this.stats.totalTasks;
+        document.getElementById('successful-tasks').textContent = this.stats.successfulTasks;
+        document.getElementById('failed-tasks').textContent = this.stats.failedTasks;
+        document.getElementById('dodged-tasks').textContent = this.stats.dodgedTasks;
+      }
+
+      renderTasks() {
+        const tasksList = document.getElementById('tasks-list');
+        const pendingTasks = this.tasks.filter(t => t.status === 'pending');
+
+        if (pendingTasks.length === 0) {
+          tasksList.innerHTML = '<p style="text-align:center;color:#666;padding:2rem;">Все задачи выполнены! Игнатий доволен... пока что 😴</p>';
+          return;
+        }
+
+        tasksList.innerHTML = pendingTasks.map(task => `
+          <div class="task-card ${task.difficulty >= 4 ? 'urgent' : ''}">
+            <div class="task-header">
+              <span class="task-title">${task.title}</span>
+              <span class="task-type">${task.type}</span>
+            </div>
+            <div class="task-meta">
+              <span>😤 Стресс: ${task.stress}</span>
+              <span>💰 Награда: ${task.reward}₽</span>
+              <span>⭐ Сложность: ${'★'.repeat(task.difficulty)}</span>
+            </div>
+            <div class="task-actions">
+              <button class="task-btn accept" onclick="game.acceptTask('${task.id}')">
+                ✅ Выполнить
+              </button>
+              <button class="task-btn dodge" onclick="game.openDodgeModal('${task.id}')">
+                🎭 Отмазаться
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      acceptTask(taskId) {
+        const task = this.tasks.find(t => t.id === taskId);
+        if (!task || !this.player) return;
+
+        // Проверка энергии
+        if (this.player.energy < 10) {
+          this.showNotification('❌ Слишком мало энергии! Выпей кофе!', 'warning');
+          return;
+        }
+
+        this.currentTask = task;
+        this.openMinigame(task);
+      }
+
+      openDodgeModal(taskId) {
+        this.currentTask = this.tasks.find(t => t.id === taskId);
+        document.getElementById('dodge-modal').classList.remove('hidden');
+      }
+
+      submitExcuse(excuse) {
+        if (!this.player || !this.currentTask) return;
+
+        document.getElementById('dodge-modal').classList.add('hidden');
+
+        // Шанс успеха отмазки
+        const successChance = 0.4 + (this.player.reputation / 200);
+        const success = Math.random() < successChance;
+
+        if (success) {
+          this.currentTask.status = 'dodged';
+          this.player.tasksDodged++;
+          this.stats.dodgedTasks++;
+          this.player.stress = Math.max(0, this.player.stress - 10);
+          this.showNotification(`🎭 Отмазка удалась! "${excuse}"`, 'success');
+        } else {
+          this.player.stress = Math.min(100, this.player.stress + 15);
+          this.player.reputation = Math.max(0, this.player.reputation - 5);
+          this.showNotification(`❌ Отмазка не прошла! Игнатий не поверил. Стресс +15`, 'error');
+        }
+
+        this.updatePlayerStats();
+        this.updateStats();
+        this.renderTasks();
+        this.checkDayEnd();
+        this.saveGame();
+      }
+
+      useCoffee() {
+        if (!this.player) return;
+
+        if (this.player.coffee <= 0) {
+          this.showNotification('❌ Кофе закончился!', 'warning');
+          return;
+        }
+
+        this.player.coffee--;
+        this.player.energy = Math.min(100, this.player.energy + 30);
+        this.player.stress = Math.max(0, this.player.stress - 10);
+        this.showNotification('☕ Кофе выпит! Энергия +30, Стресс -10', 'success');
+        this.updatePlayerStats();
+        this.saveGame();
+      }
+
+      openMinigame(task) {
+        const minigameSection = document.getElementById('minigame-section');
+        const minigameTitle = document.getElementById('minigame-title');
+        const minigameContent = document.getElementById('minigame-content');
+
+        minigameTitle.textContent = task.title;
+
+        switch(task.type) {
+          case 'clicker':
+            this.renderClickerGame(task, minigameContent);
+            break;
+          case 'timer':
+            this.renderTimerGame(task, minigameContent);
+            break;
+          case 'quiz':
+            this.renderQuizGame(task, minigameContent);
+            break;
+          case 'qte':
+            this.renderQTEGame(task, minigameContent);
+            break;
+          case 'search':
+            this.renderSearchGame(task, minigameContent);
+            break;
+          case 'choice':
+            this.renderChoiceGame(task, minigameContent);
+            break;
+          default:
+            minigameContent.innerHTML = '<p>Игра в разработке...</p>';
+        }
+
+        minigameSection.classList.remove('hidden');
+      }
+
+      renderClickerGame(task, container) {
+        let clicks = 0;
+        const targetClicks = 10 + task.difficulty * 5;
+
+        container.innerHTML = `
+          <div style="text-align:center;">
+            <p>Кликай быстро! Осталось кликов: <strong id="clicks-left">${targetClicks}</strong></p>
+            <button id="click-btn" class="btn primary" style="font-size:2rem;padding:2rem 4rem;margin:2rem 0;">
+              🖱️ КЛИК!
+            </button>
+            <div id="click-progress" style="background:#e9ecef;border-radius:10px;height:30px;">
+              <div id="click-bar" style="background:linear-gradient(90deg,#667eea,#764ba2);height:100%;width:0%;border-radius:10px;transition:width 0.1s;"></div>
+            </div>
+          </div>
+        `;
+
+        const clickBtn = document.getElementById('click-btn');
+        const clicksLeft = document.getElementById('clicks-left');
+        const clickBar = document.getElementById('click-bar');
+
+        clickBtn.addEventListener('click', () => {
+          clicks++;
+          const remaining = targetClicks - clicks;
+          clicksLeft.textContent = remaining;
+          clickBar.style.width = `${(clicks / targetClicks) * 100}%`;
+
+          if (remaining <= 0) {
+            this.completeTask(100);
+          }
+        });
+      }
+
+      renderTimerGame(task, container) {
+        const timeLimit = 10 + task.difficulty * 3;
+        let timeLeft = timeLimit;
+
+        container.innerHTML = `
+          <div style="text-align:center;">
+            <p>Успей нажать кнопку до истечения времени!</p>
+            <div id="timer-display" style="font-size:4rem;font-weight:700;color:#667eea;margin:2rem 0;">
+              ${timeLeft}с
+            </div>
+            <button id="stop-btn" class="btn primary" style="font-size:1.5rem;padding:1.5rem 3rem;">
+              ⏹️ СТОП!
+            </button>
+          </div>
+        `;
+
+        const timerDisplay = document.getElementById('timer-display');
+        const stopBtn = document.getElementById('stop-btn');
+
+        const timer = setInterval(() => {
+          timeLeft--;
+          timerDisplay.textContent = `${timeLeft}с`;
+
+          if (timeLeft <= 0) {
+            clearInterval(timer);
+            this.completeTask(0);
+          }
+        }, 1000);
+
+        stopBtn.addEventListener('click', () => {
+          clearInterval(timer);
+          const score = Math.max(0, timeLeft * 10);
+          this.completeTask(score);
+        });
+      }
+
+      renderQuizGame(task, container) {
+        const questions = [
+          { q: 'Что хотел заказчик?', a: ['Логотип побольше', 'Всё переделать', 'Сделать как у Apple', 'Не знает сам'] },
+          { q: 'Какой цвет выбрать?', a: ['Синий', 'Красный', 'Зелёный', 'Все сразу'] },
+          { q: 'Где разместить логотип?', a: ['В центре', 'В углу', 'На каждой странице', 'Пусть плавает'] }
+        ];
+
+        const currentQuestion = questions[Math.floor(Math.random() * questions.length)];
+
+        container.innerHTML = `
+          <div style="text-align:center;">
+            <p style="font-size:1.3rem;margin-bottom:2rem;">${currentQuestion.q}</p>
+            <div id="quiz-options" style="display:grid;gap:1rem;">
+              ${currentQuestion.a.map((opt, i) => `
+                <button class="btn secondary quiz-option" data-index="${i}" style="width:100%;">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        document.querySelectorAll('.quiz-option').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const score = btn.dataset.index === '3' ? 100 : 50;
+            this.completeTask(score);
+          });
+        });
+      }
+
+      renderQTEGame(task, container) {
+        const sequence = ['←', '→', '↑', '↓'].sort(() => Math.random() - 0.5).slice(0, 2 + task.difficulty);
+        let currentIndex = 0;
+
+        container.innerHTML = `
+          <div style="text-align:center;">
+            <p>Повторяй последовательность!</p>
+            <div id="qte-sequence" style="font-size:3rem;margin:2rem 0;">
+              ${sequence.map((s, i) => `<span id="qte-${i}" style="opacity:${i===0?1:0.3};margin:0 0.5rem;">${s}</span>`).join('')}
+            </div>
+            <div id="qte-controls" style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:200px;margin:0 auto;">
+              <button class="btn secondary qte-btn" data-key="ArrowLeft">←</button>
+              <button class="btn secondary qte-btn" data-key="ArrowUp">↑</button>
+              <button class="btn secondary qte-btn" data-key="ArrowDown">↓</button>
+              <button class="btn secondary qte-btn" data-key="ArrowRight">→</button>
+            </div>
+          </div>
+        `;
+
+        const keyMap = { 'ArrowLeft': '←', 'ArrowRight': '→', 'ArrowUp': '↑', 'ArrowDown': '↓' };
+
+        document.querySelectorAll('.qte-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pressedKey = keyMap[btn.dataset.key];
+            if (pressedKey === sequence[currentIndex]) {
+              document.getElementById(`qte-${currentIndex}`).style.opacity = '0.3';
+              currentIndex++;
+
+              if (currentIndex >= sequence.length) {
+                this.completeTask(100);
+              } else {
+                document.getElementById(`qte-${currentIndex}`).style.opacity = '1';
+              }
+            } else {
+              this.completeTask(0);
+            }
+          });
+        });
+      }
+
+      renderSearchGame(task, container) {
+        const positions = Array.from({length: 9}, (_, i) => i);
+        const filePosition = Math.floor(Math.random() * 9);
+
+        container.innerHTML = `
+          <div style="text-align:center;">
+            <p>Найди исчезнувший файл!</p>
+            <div id="search-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:300px;margin:2rem auto;">
+              ${positions.map(i => `
+                <button class="btn secondary search-cell" data-index="${i}" style="padding:2rem;font-size:1.5rem;">
+                  📁
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        document.querySelectorAll('.search-cell').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (parseInt(btn.dataset.index) === filePosition) {
+              btn.textContent = '💾';
+              this.completeTask(100);
+            } else {
+              btn.textContent = '❌';
+              btn.disabled = true;
+            }
+          });
+        });
+      }
+
+      renderChoiceGame(task, container) {
+        const responses = [
+          'Хорошо, сделаю!',
+          'Это невозможно...',
+          'Нужно больше ТЗ',
+          'Перенесём на следующую неделю?'
+        ];
+
+        container.innerHTML = `
+          <div style="text-align:center;">
+            <p>Выберите дипломатичный ответ:</p>
+            <div style="display:grid;gap:1rem;margin-top:2rem;">
+              ${responses.map((resp, i) => `
+                <button class="btn secondary response-btn" data-index="${i}" style="width:100%;text-align:left;">
+                  ${resp}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        document.querySelectorAll('.response-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const score = btn.dataset.index === '2' ? 100 : 50;
+            this.completeTask(score);
+          });
+        });
+      }
+
+      completeTask(score) {
+        if (!this.player || !this.currentTask) return;
+
+        this.closeMinigame();
+
+        const task = this.currentTask;
+        this.stats.totalTasks++;
+
+        if (score >= 70) {
+          // Успех
+          task.status = 'completed';
+          const reward = Math.floor(task.reward * (score / 100));
+          this.player.salary += reward;
+          this.player.tasksCompleted++;
+          this.player.reputation = Math.min(100, this.player.reputation + 5);
+          this.player.stress = Math.min(100, this.player.stress + task.stress);
+          this.player.energy = Math.max(0, this.player.energy - 10);
+          this.stats.successfulTasks++;
+          this.showNotification(`✅ Задача выполнена! +${reward}₽`, 'success');
+        } else {
+          // Провал
+          task.status = 'failed';
+          this.player.stress = Math.min(100, this.player.stress + task.stress + 10);
+          this.player.energy = Math.max(0, this.player.energy - 15);
+          this.player.reputation = Math.max(0, this.player.reputation - 3);
+          this.stats.failedTasks++;
+          this.showBossMessage('"Это всё?! Я ожидал большего!"');
+          this.showNotification(`❌ Задача провалена...`, 'error');
+        }
+
+        this.updatePlayerStats();
+        this.updateStats();
+        this.renderTasks();
+        this.checkDayEnd();
+        this.saveGame();
+      }
+
+      checkDayEnd() {
+        const allDone = this.tasks.every(t => t.status !== 'pending');
+        if (allDone && this.tasks.length > 0) {
+          setTimeout(() => {
+            this.showNotification('🌙 День окончен! Сохранение...', 'info');
+            this.day++;
+            setTimeout(() => {
+              this.generateDailyTasks();
+              // Восстановление энергии за ночь
+              this.player.energy = Math.min(100, this.player.energy + 20);
+              this.player.stress = Math.max(0, this.player.stress - 10);
+              this.updatePlayerStats();
+              this.saveGame();
+            }, 2000);
+          }, 1000);
+        }
+      }
+
+      closeMinigame() {
+        document.getElementById('minigame-section').classList.add('hidden');
+        this.currentTask = null;
+      }
+
+      switchScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+      }
+
+      showNotification(message, type = 'info') {
+        const notifications = document.getElementById('notifications');
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.textContent = message;
+
+        notifications.appendChild(notification);
+
+        setTimeout(() => {
+          notification.style.animation = 'slideIn 0.3s reverse';
+          setTimeout(() => notification.remove(), 300);
+        }, 3000);
+      }
+
+      showBossMessage(message) {
+        this.showNotification(`👔 ${message}`, 'warning');
+      }
+    }
+
+    // Инициализация игры
+    const game = new DesignSurvivorSinglePlayer();
+  </script>
+</body>
+</html>
